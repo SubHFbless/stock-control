@@ -70,7 +70,7 @@ class _RequestsAndInventoryViewState extends State<RequestsAndInventoryView> {
           mainAxisSize: MainAxisSize.min,
           children: [
             DropdownButtonFormField<String>(
-              initialValue: selectedWh,
+              value: selectedWh,
               decoration: const InputDecoration(labelText: 'Склад получения'),
               items: widget.warehouses
                   .map((w) =>
@@ -80,7 +80,7 @@ class _RequestsAndInventoryViewState extends State<RequestsAndInventoryView> {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
-              initialValue: selectedProduct,
+              value: selectedProduct,
               isExpanded: true,
               decoration: const InputDecoration(labelText: 'Материал / товар'),
               items: widget.products
