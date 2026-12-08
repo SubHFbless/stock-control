@@ -11,7 +11,7 @@ void main(List<String> args) async {
 
   final supabaseUrl = args[0].replaceAll(RegExp(r'/$'), '');
   final secretKey = args[1];
-  final uuid = const Uuid();
+  const uuid = Uuid();
   final rnd = Random(42);
 
   final headers = {

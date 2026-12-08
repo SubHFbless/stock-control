@@ -70,7 +70,7 @@ class _RequestsAndInventoryViewState extends State<RequestsAndInventoryView> {
           mainAxisSize: MainAxisSize.min,
           children: [
             DropdownButtonFormField<String>(
-              value: selectedWh,
+              initialValue: selectedWh,
               decoration: const InputDecoration(labelText: 'Склад получения'),
               items: widget.warehouses
                   .map((w) =>
@@ -80,7 +80,7 @@ class _RequestsAndInventoryViewState extends State<RequestsAndInventoryView> {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
-              value: selectedProduct,
+              initialValue: selectedProduct,
               isExpanded: true,
               decoration: const InputDecoration(labelText: 'Материал / товар'),
               items: widget.products
@@ -210,11 +210,12 @@ class _RequestsAndInventoryViewState extends State<RequestsAndInventoryView> {
                           _load();
                           widget.onRefresh();
                         } catch (e) {
-                          if (mounted) {
+                          if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                  backgroundColor: AppTheme.danger,
-                                  content: Text('$e')),
+                                backgroundColor: AppTheme.danger,
+                                content: Text('$e'),
+                              ),
                             );
                           }
                         }
@@ -254,11 +255,12 @@ class _RequestsAndInventoryViewState extends State<RequestsAndInventoryView> {
                         _load();
                         widget.onRefresh();
                       } catch (e) {
-                        if (mounted) {
+                        if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                                backgroundColor: AppTheme.danger,
-                                content: Text('$e')),
+                              backgroundColor: AppTheme.danger,
+                              content: Text('$e'),
+                            ),
                           );
                         }
                       }
